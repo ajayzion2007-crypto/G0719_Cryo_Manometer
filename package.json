@@ -1,0 +1,10 @@
+{
+  "name": "g0719-cryo-manometer",
+  "version": "1.0.0",
+  "description": "Equalize U-tube manometer liquid columns, balance competing output chutes, and clear brittle frost fractures.",
+  "scripts": {
+    "start": "python -m http.server 5500",
+    "test": "node tests/smoke-check.mjs"
+  },
+  "license": "MIT"
+}
