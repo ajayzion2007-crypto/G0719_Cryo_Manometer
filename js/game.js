@@ -361,6 +361,12 @@
     ctx.font = 'bold 15px Consolas, monospace';
     ctx.fillText(balanced ? `EQUALIZED (Δ ${diff.toFixed(1)} PSI)` : `IMBALANCED (Δ ${diff.toFixed(1)} PSI)`, W / 2, 90);
 
+    const holdPct = Math.min(1, state.holdProgress / STAGES[state.stageIdx].targetHold);
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.85)';
+    ctx.fillRect(340, 112, 280, 10);
+    ctx.fillStyle = '#10b981';
+    ctx.fillRect(340, 112, 280 * holdPct, 10);
+
     // Two Competing Output Chutes (Left & Right)
     const drawChute = (cx, flowVal, label) => {
       ctx.save();
