@@ -194,10 +194,10 @@
     state.rightP += (surgeR + flowR) * dt;
 
     // Keyboard fine control
-    if (state.keys['ArrowLeft']) state.leftP += 20 * dt;
-    if (state.keys['ArrowRight']) state.rightP += 20 * dt;
-    if (state.keys['ArrowUp']) { state.leftP -= 16 * dt; state.rightP -= 16 * dt; }
-    if (state.keys['ArrowDown']) { state.leftP += 12 * dt; state.rightP += 12 * dt; }
+    if (state.keys['ArrowLeft'] || state.keys['KeyA']) state.leftP += 20 * dt;
+    if (state.keys['ArrowRight'] || state.keys['KeyD']) state.rightP += 20 * dt;
+    if (state.keys['ArrowUp'] || state.keys['KeyW']) { state.leftP -= 16 * dt; state.rightP -= 16 * dt; }
+    if (state.keys['ArrowDown'] || state.keys['KeyS']) { state.leftP += 12 * dt; state.rightP += 12 * dt; }
 
     // Cross-bleed equalizer
     if (state.crossValve) {

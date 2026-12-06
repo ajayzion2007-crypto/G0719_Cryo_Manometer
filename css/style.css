@@ -37,3 +37,8 @@ body.theme-cryo {
   background: linear-gradient(90deg, #38bdf8, #f59e0b, #ef4444);
   transition: width 0.08s linear;
 }
+
+@media (max-width: 640px) {
+  .welcome-title { font-size: 1.9rem; }
+  .welcome-play-btn { width: 100%; }
+}
