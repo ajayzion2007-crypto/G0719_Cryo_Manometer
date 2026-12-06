@@ -17,3 +17,7 @@ Keep both U-tube columns within ±8 PSI and feed both output chutes evenly for t
 | `Mouse Click` | Operate valves and repair ice cracks |
 | `Arrow Keys` | Fine-tune left and right tank pressure |
 | `Space` | Activate Emergency Equalize Pulse (6s cooldown) |
+
+## Visual Indicators & Feedback
+
+Green target bands on both U-tube columns mark the `30–78 PSI` safe equilibrium range, while `Chute A` and `Chute B` show live flow percentages.
