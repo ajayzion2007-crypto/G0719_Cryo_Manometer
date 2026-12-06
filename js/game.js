@@ -372,7 +372,7 @@
       ctx.fill();
       ctx.stroke();
 
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.45)';
+      ctx.fillStyle = balanced ? 'rgba(16, 185, 129, 0.65)' : 'rgba(56, 189, 248, 0.55)';
       ctx.fillRect(cx - 50, 520, (flowVal / 100) * 100, 5);
 
       ctx.fillStyle = '#e2e8f0';
