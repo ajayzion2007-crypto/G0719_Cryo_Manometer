@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G0719 – Cryo Manometer | Cryogenic Pressure Sports</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/gamehub.svg" />
+  <link rel="stylesheet" href="./css/common.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="theme-cryo">
+  <div id="welcomePage" class="welcome-page">
+    <div class="cryo-bg-ice" aria-hidden="true"></div>
+
+    <header class="welcome-topbar">
+      <div class="welcome-badges">
+        <span class="game-id-badge">G0719</span>
+        <span class="welcome-pill">Genre: Sports</span>
+        <span class="welcome-pill">Difficulty: Medium</span>
+      </div>
+      <div class="welcome-cta-row">
+        <button type="button" id="welcomeSoundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+      </div>
+    </header>
+
+    <main class="welcome-main">
+      <section class="welcome-hero">
+        <div>
+          <p class="welcome-subtitle">CONTROL THE PRESSURE. SURVIVE THE FREEZE.</p>
+          <h1 class="welcome-title">CRYO MANOMETER</h1>
+          <p class="welcome-desc">
+            Step inside a sub-zero cryogenic storage vault. Equalize U-tube manometer liquid columns, balance supply throughput across two competing output chutes, repair brittle frost fractures, and prevent catastrophic tank blowouts.
+          </p>
+          <div class="welcome-cta-row">
+            <button type="button" id="welcomePlayBtn" class="gh-btn welcome-play-btn">PLAY GAME</button>
+            <button type="button" id="welcomeInstrBtn" class="gh-btn">INSTRUCTIONS</button>
+          </div>
+        </div>
+
+        <div class="welcome-preview" aria-label="Cryo Manometer U-Tube Preview">
+          <svg viewBox="0 0 360 240">
+            <path d="M85 45 V175 H275 V45" fill="none" stroke="#bae6fd" stroke-opacity="0.35" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M85 92 V175 H275 V92" fill="none" stroke="#38bdf8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="85" cy="45" r="16" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+            <circle cx="275" cy="45" r="16" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+            <circle cx="180" cy="115" r="18" fill="#0f172a" stroke="#10b981" stroke-width="3"/>
+            <text x="180" y="119" text-anchor="middle" fill="#34d399" font-size="9" font-family="Consolas">EQ</text>
+          </svg>
+        </div>
+      </section>
+
+      <section class="welcome-info-grid">
+        <article class="welcome-panel">
+          <h3>How to Play</h3>
+          <p>
+            1. Click Left, Right, or Equalizer valves (or use Arrow keys) to keep both U-tube columns within ±8 PSI.<br/>
+            2. Feed both Chute A and Chute B evenly for the required hold duration.<br/>
+            3. Click glowing red <strong>ICE CRACK</strong> fractures on the pipes before Frost Damage hits 100%!
+          </p>
+        </article>
+        <article class="welcome-panel">
+          <h3>Keyboard &amp; Mouse Controls</h3>
+          <ul class="controls-list">
+            <li><span>Operate Valves / Repair Ice Cracks</span><span class="key-cap">Mouse Click</span></li>
+            <li><span>Adjust Left / Right Pressure</span><span class="key-cap">Arrow Keys</span></li>
+            <li><span>Emergency Equalize Pulse</span><span class="key-cap">SPACE</span></li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <footer class="welcome-footer">
+      G0719 – Cryo Manometer • Team T113 • <a href="https://github.com/ajayzion2007-crypto/G0719_Cryo_Manometer" target="_blank" rel="noopener">GitHub Repository</a>
+    </footer>
+
+    <div id="welcomeInstrModal" class="game-overlay hidden">
+      <div class="overlay-card">
+        <h2>CRYOGENIC OPERATIONS</h2>
+        <p>Keep both U-tube columns balanced within ±8 PSI and feed both output chutes evenly.</p>
+        <ul class="controls-list">
+          <li><span>Valves</span><span>Click Left/Right/Center valves or use Arrow keys to regulate flow.</span></li>
+          <li><span>Frost Fractures</span><span>Click glowing ice cracks on the pipes before they increase Frost Damage!</span></li>
+          <li><span>Emergency Balance</span><span>Press <strong>SPACE</strong> to instantly equalize columns (6s cooldown).</span></li>
+        </ul>
+        <div class="overlay-actions">
+          <button type="button" id="closeWelcomeInstrBtn" class="gh-btn gh-btn-primary">Got It</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="gameShell" class="game-shell hidden">
+    <header class="game-topbar">
+      <div class="game-brand">
+        <span class="game-id-badge">G0719</span>
+        <div class="game-title-group">
+          <h1>CRYO MANOMETER</h1>
+          <span>Sports • Cryogenic Pressure Balancing</span>
+        </div>
+      </div>
+      <div class="game-controls-bar">
+        <button type="button" id="soundBtn" class="gh-btn gh-btn-sm">Sound: ON</button>
+        <button type="button" id="instructionsBtn" class="gh-btn gh-btn-sm">Instructions</button>
+        <button type="button" id="pauseBtn" class="gh-btn gh-btn-sm">Pause</button>
+        <button type="button" id="restartBtn" class="gh-btn gh-btn-sm">Restart</button>
+        <button type="button" class="gh-btn gh-btn-sm back-to-welcome-btn">Welcome Page</button>
+      </div>
+    </header>
+
+    <section class="game-hud" aria-label="Game Status">
+      <div class="hud-item">
+        <span class="hud-label">Stage</span>
+        <span class="hud-value" id="hudLevel">1 / 4</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Left / Right PSI</span>
+        <span class="hud-value" id="hudPressures">50 / 50</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Frost Damage</span>
+        <div class="frost-bar"><div id="frostFill" class="frost-fill"></div></div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Blowout Status</span>
+        <span class="hud-value" id="hudWarning">SAFE</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Balance Hold</span>
+        <span class="hud-value" id="hudHold">0%</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Timer</span>
+        <span class="hud-value" id="hudTimer">01:00</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Score</span>
+        <span class="hud-value" id="hudScore">0</span>
+      </div>
+    </section>
+
+    <main class="game-stage-wrap">
+      <canvas id="gameCanvas" class="game-canvas" width="960" height="580"></canvas>
+
+      <div id="menuOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>CRYO MANOMETER</h2>
+          <p>Compete against cryogenic pressure surges!</p>
+          <div class="overlay-actions">
+            <button type="button" id="startBtn" class="gh-btn gh-btn-primary">Start Challenge</button>
+            <button type="button" id="menuInstrBtn" class="gh-btn">How to Play</button>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="instrOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>CRYOGENIC OPERATIONS</h2>
+          <p>Keep both U-tube columns balanced within ±8 PSI and feed both output chutes evenly.</p>
+          <ul class="controls-list">
+            <li><span>Valves</span><span>Click Left/Right/Center valves or use Arrow keys to regulate flow.</span></li>
+            <li><span>Frost Fractures</span><span>Click glowing ice cracks on the pipes before they increase Frost Damage!</span></li>
+            <li><span>Emergency Balance</span><span>Press <strong>SPACE</strong> to instantly equalize columns (6s cooldown).</span></li>
+          </ul>
+          <div class="overlay-actions">
+            <button type="button" id="closeInstrBtn" class="gh-btn gh-btn-primary">Got It</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="pauseOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2>SYSTEM PAUSED</h2>
+          <p>Cryogenic valves locked.</p>
+          <div class="overlay-actions">
+            <button type="button" id="resumeBtn" class="gh-btn gh-btn-primary">Resume</button>
+            <button type="button" id="pauseRestartBtn" class="gh-btn">Restart</button>
+            <button type="button" id="pauseMenuBtn" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="endOverlay" class="game-overlay hidden">
+        <div class="overlay-card">
+          <h2 id="endTitle">STAGE EQUALIZED</h2>
+          <p id="endMessage">Output chutes balanced.</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="label">Score</div>
+              <div class="val" id="endScore">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">Best Score</div>
+              <div class="val" id="endBest">0</div>
+            </div>
+          </div>
+          <div class="overlay-actions">
+            <button type="button" id="nextLevelBtn" class="gh-btn gh-btn-primary">Next Stage</button>
+            <button type="button" id="retryBtn" class="gh-btn">Play Again</button>
+            <button type="button" class="gh-btn back-to-welcome-btn">Welcome Page</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="./js/common.js"></script>
+  <script src="./js/game.js"></script>
+</body>
+</html>
