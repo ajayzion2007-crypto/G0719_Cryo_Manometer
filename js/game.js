@@ -324,6 +324,14 @@
     ctx.fillRect(734, 465 - rightH, 42, rightH);
     ctx.fillRect(184, 444, 592, 42);
 
+    // Safe target pressure band markers (30 - 78 PSI)
+    ctx.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+    ctx.lineWidth = 2;
+    const minBandY = 465 - 0.78 * 255;
+    const maxBandY = 465 - 0.30 * 255;
+    ctx.strokeRect(180, minBandY, 50, maxBandY - minBandY);
+    ctx.strokeRect(730, minBandY, 50, maxBandY - minBandY);
+
     // Bubbles
     ctx.fillStyle = 'rgba(224, 242, 254, 0.75)';
     state.bubbles.forEach(b => {
